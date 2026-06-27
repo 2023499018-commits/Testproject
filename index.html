@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            padding: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            animation: fadeIn 3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .heart {
+            font-size: 5rem;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .heart:hover {
+            transform: scale(1.3);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 1rem 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #ff6b6b);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .letter {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .letter p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: 1rem 0;
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+            animation-delay: calc(var(--i) * 0.2s);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter p:nth-child(1) { --i: 1; }
+        .letter p:nth-child(2) { --i: 2; }
+        .letter p:nth-child(3) { --i: 3; }
+        .letter p:nth-child(4) { --i: 4; }
+        .letter p:nth-child(5) { --i: 5; }
+
+        /* Photo Gallery Section */
+        .photo-gallery {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gallery-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #ffd93d;
+            text-shadow: 0 0 30px rgba(255, 217, 61, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.3);
+            z-index: 5;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .photo-card:hover .photo-overlay {
+            transform: translateY(0);
+        }
+
+        .photo-overlay h3 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .photo-overlay p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .photo-card .heart-icon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .photo-card:hover .heart-icon {
+            opacity: 1;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 20px;
+            box-shadow: 0 0 60px rgba(255, 107, 107, 0.3);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+            color: #ff6b6b;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            margin: 2rem 0;
+            padding: 2rem;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-section:hover {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .upload-section input[type="file"] {
+            display: none;
+        }
+
+        .upload-label {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .upload-label:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(238, 90, 36, 0.4);
+        }
+
+        .interactive-section {
+            margin-top: 2rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.4);
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(238, 90, 36, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #a29bfe, #6c5ce7);
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.6);
+        }
+
+        .counter {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: #ffd93d;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUp 4s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.5); }
+            100% { opacity: 0; transform: translateY(-500px) scale(1.5); }
+        }
+
+        .photo-count {
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .letter p { font-size: 1rem; }
+            .heart { font-size: 3rem; }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            .lightbox-content {
+                max-width: 95%;
+                max-height: 70%;
+            }
+            .lightbox-caption {
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="container">
+        <div class="heart" id="heartButton">❤️</div>
+        
+        <h1>For You, My Love 💕</h1>
+        
+        <div class="letter">
+            <p>Hai yayang, Orang buat khas untuk awak sebab orang tahu,</p>
+            <p>Yayang dah buat yang terbaik dalam setiap kerja yang yayang buat,</p>
+            <p>Sayanak awak tahu yang aku sentiasa jadi  orang yang sentiasa dengan awak,</p>
+            <p>And your love makes my heart feel adoravle and alive.</p>
+            <p>You are my forever, my always, my soulmate and my world 🌹</p>
+        </div>
+
+        <!-- Photo Gallery Section -->
+        <div class="photo-gallery">
+            <h2 class="gallery-title">📸 My sempurna sederhana photos</h2>
+            
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Default photos - Replace these with your own -->
+                <div class="photo-card" data-caption="My Yayang 💕">
+                    <img src="WhatsApp Image 2026-05-27 at 5.12.59 PM.jpeg" alt="Romantic moment">
+                    <div class="heart-icon">❤️</div>
+                    <div class="photo-overlay">
+                        <h3> She is independent</h3>
+                        <p> I love her so much, eventho she act like independent but she needs someone to talk💕 </p>
+                    </div>
+                </div>
+
+                <div class="photo-card" data-caption="My Sunshinee 🌅">
+                    <img src="WhatsApp Image 2026-06-27 at 11.17.05 PM.jpeg" alt="Sunset">
+                    <div class="heart-icon">❤️</div>
+                    <div class="photo-overlay">
+                        <h3>Syahirah cutee</h3>
+                        <p>🌅 Syahirah saya mmg comel takda sapa boleh lawann</p>
+                    </div>
+                </div>
+
+                <div class="photo-card" data-caption=" My Kawan Gaduhhh 🤝">
+                    <img src="Syahirah.jpeg" alt="Holding hands">
+                    <div class="heart-icon">❤️</div>
+                    <div class="photo-overlay">
+                        <h3> Always  in my mind</h3>
+                        <p> She is always be my fav girl beside my mom</p>
+                    </div>
+                </div>
+
+                <div class="photo-card" data-caption=" The person that i love so much 🗺️">
+                    <img src="syahirahcomel.jpeg" alt="Adventure">
+                    <div class="heart-icon">❤️</div>
+                    <div class="photo-overlay">
+                        <h3> Syahirah manja</h3>
+                        <p> Sekuat - kuat dia pun, dia tetap manja dkt mata sayaa</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <p style="color: rgba(255,255,255,0.7); margin-bottom: 1rem;">
+                    💝 Want to add more memories?
+                </p>
+                <label class="upload-label" for="photoUpload">
+                    📤 Upload Your Photos
+                </label>
+                <input type="file" id="photoUpload" accept="image/*" multiple>
+                <div class="photo-count" id="photoCount">4 memories so far 💕</div>
+            </div>
+        </div>
+
+        <div class="interactive-section">
+            <button class="btn" id="sparkleBtn">✨ Make it Sparkle</button>
+            <button class="btn btn-secondary" id="roseBtn">🌹 Send a Rose</button>
+            <button class="btn" id="loveNoteBtn" style="background: linear-gradient(45deg, #fd79a8, #e17055);">
+                💌 Love Note
+            </button>
+        </div>
+
+        <div class="counter" id="loveCounter">You've made my heart beat ❤️ 0 times</div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">✕</button>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Memory">
+        <div class="lightbox-caption" id="lightboxCaption">Our Beautiful Memory</div>
+    </div>
+
+    <script>
+        // Advanced Particle System
+        class Particle {
+            constructor(canvas, ctx) {
+                this.canvas = canvas;
+                this.ctx = ctx;
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * this.canvas.width;
+                this.y = Math.random() * this.canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.8 + 0.2;
+                this.color = `hsla(${Math.random() * 60 + 340}, 100%, 70%, ${this.opacity})`;
+                this.phase = Math.random() * Math.PI * 2;
+            }
+
+            update(time) {
+                this.x += this.speedX + Math.sin(time / 1000 + this.phase) * 0.2;
+                this.y += this.speedY + Math.cos(time / 1000 + this.phase) * 0.2;
+                
+                if (this.x < 0 || this.x > this.canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > this.canvas.height) this.speedY *= -1;
+                
+                this.size = 2 + Math.sin(time / 500 + this.phase) * 1;
+            }
+
+            draw() {
+                this.ctx.beginPath();
+                this.ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                this.ctx.fillStyle = this.color;
+                this.ctx.fill();
+                
+                this.ctx.shadowColor = this.color;
+                this.ctx.shadowBlur = 10;
+                this.ctx.fill();
+                this.ctx.shadowBlur = 0;
+            }
+        }
+
+        class HeartParticle extends Particle {
+            draw() {
+                this.ctx.save();
+                this.ctx.translate(this.x, this.y);
+                this.ctx.scale(this.size / 3, this.size / 3);
+                this.ctx.shadowColor = '#ff6b6b';
+                this.ctx.shadowBlur = 20;
+                
+                this.ctx.beginPath();
+                this.ctx.moveTo(0, -5);
+                this.ctx.bezierCurveTo(-5, -10, -10, -5, -10, 0);
+                this.ctx.bezierCurveTo(-10, 5, -5, 8, 0, 13);
+                this.ctx.bezierCurveTo(5, 8, 10, 5, 10, 0);
+                this.ctx.bezierCurveTo(10, -5, 5, -10, 0, -5);
+                this.ctx.fillStyle = this.color;
+                this.ctx.fill();
+                this.ctx.shadowBlur = 0;
+                this.ctx.restore();
+            }
+        }
+
+        // Main animation setup
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const heartParticles = [];
+        let loveCount = 0;
+        let time = 0;
+
+        // Initialize particles
+        for (let i = 0; i < 150; i++) {
+            particles.push(new Particle(canvas, ctx));
+        }
+
+        function createHeartBurst(x, y, count = 30) {
+            for (let i = 0; i < count; i++) {
+                const heart = new HeartParticle(canvas, ctx);
+                heart.x = x;
+                heart.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                heart.speedX = Math.cos(angle) * speed;
+                heart.speedY = Math.sin(angle) * speed - 2;
+                heart.size = Math.random() * 10 + 5;
+                heart.opacity = 1;
+                heart.color = `hsla(${Math.random() * 60 + 340}, 100%, 70%, 1)`;
+                heart.phase = Math.random() * Math.PI * 2;
+                heartParticles.push(heart);
+            }
+        }
+
+        function updateHeartParticles() {
+            for (let i = heartParticles.length - 1; i >= 0; i--) {
+                const p = heartParticles[i];
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.speedY += 0.1;
+                p.size *= 0.99;
+                p.opacity -= 0.01;
+                
+                if (p.opacity <= 0 || p.size < 0.5) {
+                    heartParticles.splice(i, 1);
+                }
+            }
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 50; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                createHeartBurst(x, y, 15);
+            }
+        }
+
+        function createFloatingText(text, x, y) {
+            const container = document.createElement('div');
+            container.className = 'floating-hearts';
+            container.style.left = x + 'px';
+            container.style.top = y + 'px';
+            
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = ['❤️', '💕', '💖', '✨', '🌹'][Math.floor(Math.random() * 5)];
+                heart.style.left = (Math.random() - 0.5) * 100 + 'px';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+            
+            document.body.appendChild(container);
+            setTimeout(() => container.remove(), 4000);
+        }
+
+        // Animation loop
+        function animate() {
+            time++;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.update(time);
+                p.draw();
+            });
+            
+            updateHeartParticles();
+            heartParticles.forEach(p => p.draw());
+            
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(255, 107, 107, ${0.1 * (1 - distance / 100)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Photo Gallery Functions
+        let photoCount = 4;
+
+        function createPhotoCard(src, caption, title, description) {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            card.setAttribute('data-caption', caption || 'Our Beautiful Memory');
+            
+            card.innerHTML = `
+                <img src="${src}" alt="${title || 'Memory'}">
+                <div class="heart-icon">❤️</div>
+                <div class="photo-overlay">
+                    <h3>${title || 'Our Memory'}</h3>
+                    <p>${description || '💕 Forever in my heart'}</p>
+                </div>
+            `;
+            
+            card.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const caption = this.getAttribute('data-caption');
+                openLightbox(img.src, caption);
+            });
+            
+            return card;
+        }
+
+        function updatePhotoCount() {
+            document.getElementById('photoCount').textContent = `${photoCount} memories so far 💕`;
+        }
+
+        // Handle photo upload
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            const files = Array.from(this.files);
+            
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imgUrl = event.target.result;
+                    const caption = prompt('Add a caption for this photo:', 'Our beautiful memory 💕');
+                    const title = prompt('Add a title:', 'Our Memory');
+                    const description = prompt('Add a description:', '💕 Forever in my heart');
+                    
+                    const card = createPhotoCard(
+                        imgUrl, 
+                        caption || 'Our beautiful memory 💕',
+                        title || 'Our Memory',
+                        description || '💕 Forever in my heart'
+                    );
+                    
+                    document.getElementById('galleryGrid').appendChild(card);
+                    photoCount++;
+                    updatePhotoCount();
+                    
+                    // Trigger celebration
+                    const rect = card.getBoundingClientRect();
+                    createHeartBurst(rect.left + rect.width/2, rect.top + rect.height/2, 30);
+                    createFloatingText('📸 New Memory!', rect.left, rect.top - 50);
+                };
+                reader.readAsDataURL(file);
+            });
+            
+            this.value = '';
+        });
+
+        // Lightbox functions
+        function openLightbox(src, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            const captionEl = document.getElementById('lightboxCaption');
+            
+            img.src = src;
+            captionEl.textContent = caption || 'Our Beautiful Memory 💕';
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Create hearts when lightbox opens
+            createHeartBurst(window.innerWidth/2, window.innerHeight/2, 20);
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Event Listeners for interactive elements
+        document.getElementById('heartButton').addEventListener('click', function(e) {
+            loveCount++;
+            document.getElementById('loveCounter').textContent = `You've made my heart beat ❤️ ${loveCount} times`;
+            
+            const rect = this.getBoundingClientRect();
+            createHeartBurst(rect.left + rect.width/2, rect.top + rect.height/2, 50);
+            createFloatingText('💖', rect.left - 50, rect.top - 50);
+            
+            this.style.transform = 'scale(1.5)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+        });
+
+        document.getElementById('sparkleBtn').addEventListener('click', function() {
+            createSparkles();
+            createFloatingText('✨', Math.random() * canvas.width, Math.random() * canvas.height);
+            this.textContent = '✨ Sparkling! ✨';
+            setTimeout(() => {
+                this.textContent = '✨ Make it Sparkle';
+            }, 1500);
+        });
+
+        document.getElementById('roseBtn').addEventListener('click', function() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            createHeartBurst(x, y, 40);
+            createFloatingText('🌹', x - 50, y - 50);
+            
+            const msg = document.createElement('div');
+            msg.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 5rem;
+                z-index: 10;
+                pointer-events: none;
+                animation: fadeIn 2s ease-out forwards;
+                text-shadow: 0 0 30px rgba(255,0,0,0.5);
+            `;
+            msg.textContent = '🌹';
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 2000);
+        });
+
+        document.getElementById('loveNoteBtn').addEventListener('click', function() {
+            const notes = [
+                "You're the most beautiful person I know, inside and out 💕",
+                "Every day with you is a gift I'll never take for granted 🌟",
+                "Your smile is my favorite sight in the entire world 😊",
+                "I fall in love with you a little more each day 💖",
+                "You're not just my girlfriend, you're my universe 🌹",
+                "My heart beats only for you, now and forever ❤️",
+                "You are my sunshine on the darkest days ☀️",
+                "I love you more than all the stars in the sky ✨"
+            ];
+            
+            const note = notes[Math.floor(Math.random() * notes.length)];
+            const x = Math.random() * (canvas.width - 400) + 200;
+            const y = Math.random() * (canvas.height - 100) + 50;
+            
+            const div = document.createElement('div');
+            div.style.cssText = `
+                position: fixed;
+                left: ${x}px;
+                top: ${y}px;
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(20px);
+                padding: 20px 30px;
+                border-radius: 15px;
+                color: white;
+                font-size: 1.2rem;
+                font-family: 'Georgia', serif;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10;
+                animation: fadeIn 0.5s ease-out;
+                max-width: 400px;
+                pointer-events: none;
+            `;
+            div.textContent = note;
+            document.body.appendChild(div);
+            
+            setTimeout(() => {
+                div.style.transition = 'opacity 1s';
+                div.style.opacity = '0';
+                setTimeout(() => div.remove(), 1000);
+            }, 5000);
+            
+            createHeartBurst(x + 100, y + 50, 20);
+        });
+
+        // Photo card click handlers for existing photos
+        document.querySelectorAll('.photo-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const caption = this.getAttribute('data-caption');
+                openLightbox(img.src, caption);
+            });
+        });
+
+        // Drag and drop upload
+        const uploadSection = document.getElementById('uploadSection');
+        
+        uploadSection.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#ff6b6b';
+            this.style.background = 'rgba(255, 107, 107, 0.1)';
+        });
+
+        uploadSection.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            this.style.background = 'rgba(255, 255, 255, 0.03)';
+        });
+
+        uploadSection.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            this.style.background = 'rgba(255, 255, 255, 0.03)';
+            
+            const files = Array.from(e.dataTransfer.files);
+            const fileInput = document.getElementById('photoUpload');
+            const dt = new DataTransfer();
+            files.forEach(file => dt.items.add(file));
+            fileInput.files = dt.files;
+            fileInput.dispatchEvent(new Event('change'));
+        });
+
+        console.log('❤️ Cuba upload gambar yayang dkt sini, klu x dpt cowwyy ❤️');
+        console.log('📸 Upload your photos to create beautiful memories together!');
+    </script>
+</body>
+</html>
